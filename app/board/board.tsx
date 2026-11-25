@@ -75,7 +75,7 @@ function Card({ r, triaging, model }: { r: Row; triaging: boolean; model: string
   const d = splitDescription(r.description);
   const where = r.property_address ? `${t?.property_id} · ${r.property_address}` : r.address || "No address";
   return (
-    <div className="panel p-3.5 space-y-1.5">
+    <div className="panel p-3.5 space-y-1.5 min-w-0">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {t ? <UrgencyBadge urgency={t.urgency} /> : <span className="text-xs text-gold font-semibold">New</span>}
         {flagsOf(t).map((f) => (
@@ -184,7 +184,7 @@ export default function Board({ model }: { model: string }) {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 max-w-[54rem]">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Triage board</h1>
@@ -216,7 +216,7 @@ export default function Board({ model }: { model: string }) {
         </span>
       </div>
       {error && <p className="text-[#EF4444] text-sm">{error}</p>}
-      <div className="grid gap-3">
+      <div className="grid grid-cols-1 gap-3">
         {shown.map((r) => (
           <Card key={r.id} r={r} triaging={triaging.has(r.id) || (r.channel === "Portal" && r.status === "New")} model={model} />
         ))}
