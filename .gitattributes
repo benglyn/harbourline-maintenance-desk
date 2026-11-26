@@ -1,0 +1,9 @@
+# Line endings (Agency Ops issue #58). The repo stores LF; each machine checks out what it needs.
+* text=auto
+# These must be LF everywhere, or they fail on the Mac.
+*.sh text eol=lf
+*.command text eol=lf
+# These must be CRLF, or Windows mis-reads them.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
